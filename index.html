@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Akash Tool — Free Online Tools</title>
+<meta name="description" content="Akash Tool: free browser-based image and PDF utilities.">
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#14213d;--muted:#667085;--brand:#2563eb;--line:#e4eaf3}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(120deg,#102a56,#2563eb);color:white;padding:34px 18px;text-align:center}
+header h1{margin:0;font-size:clamp(2rem,5vw,3.2rem)}header p{margin:8px 0 0;color:#eaf1ff}
+main{max-width:1050px;margin:24px auto;padding:0 16px}.notice{background:#eaf2ff;border:1px solid #c9dcff;border-radius:12px;padding:14px;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 5px 20px #16335a0a}
+.card h2{font-size:1.15rem;margin:0 0 8px}.card p{color:var(--muted);margin:0 0 14px;font-size:.94rem}
+label{display:block;font-weight:600;margin:10px 0 6px}input,select,button{font:inherit}input[type=file],input[type=number],select{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:9px;background:white}
+button{border:0;border-radius:9px;padding:10px 14px;background:var(--brand);color:white;font-weight:700;cursor:pointer;margin-top:12px}button.secondary{background:#e8eef8;color:#17345d}
+.result{margin-top:10px;color:#087443;font-weight:600;word-break:break-word}.preview{max-width:100%;max-height:220px;display:block;margin:12px auto;border-radius:8px}
+footer{text-align:center;padding:30px;color:var(--muted)}.small{font-size:.85rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<header><h1>✨ Akash Tool</h1><p>Free Online Photo & PDF Tools — आसान, तेज़ और मुफ्त</p></header>
+<main>
+<div class="notice"><b>Privacy:</b> इस starter वेबसाइट में फोटो/फाइल प्रोसेसिंग आपके ब्राउज़र में होती है। फाइल सर्वर पर अपलोड नहीं होती। PDF के कुछ टूल आगे PDF.js/pdf-lib जैसी लाइब्रेरी जोड़कर विस्तारित किए जा सकते हैं।</div>
+<section class="grid">
+<article class="card">
+<h2>🖼️ Photo Resize</h2><p>फोटो का आकार बदलें और JPG/PNG डाउनलोड करें।</p>
+<label>फोटो चुनें</label><input id="resizeFile" type="file" accept="image/*">
+<label>Width (px)</label><input id="rw" type="number" min="1" value="600">
+<label>Height (px)</label><input id="rh" type="number" min="1" value="800">
+<label><input id="keep" type="checkbox" checked> अनुपात बनाए रखें</label>
+<button onclick="resizeImage()">Resize & Download</button><div id="resizeMsg" class="result"></div>
+</article>
+<article class="card">
+<h2>✂️ Photo Crop</h2><p>केंद्र से चौड़ाई/ऊँचाई के अनुसार क्रॉप करें।</p>
+<label>फोटो चुनें</label><input id="cropFile" type="file" accept="image/*">
+<label>Crop width (px)</label><input id="cw" type="number" min="1" value="500">
+<label>Crop height (px)</label><input id="ch" type="number" min="1" value="500">
+<button onclick="cropImage()">Crop & Download</button><div id="cropMsg" class="result"></div>
+</article>
+<article class="card">
+<h2>📄 Image to PDF (print)</h2><p>इमेज को ब्राउज़र के Print → Save as PDF से PDF बनाएं।</p>
+<label>फोटो चुनें</label><input id="pdfImg" type="file" accept="image/*">
+<button onclick="printImage()">Open Print / Save PDF</button><div id="pdfMsg" class="result"></div>
+</article>
+<article class="card">
+<h2>🪪 Passport Photo Sheet</h2><p>फोटो की कई प्रतियां A4 शीट पर तैयार करें।</p>
+<label>फोटो चुनें</label><input id="passFile" type="file" accept="image/*">
+<label>Copies</label><input id="copies" type="number" min="1" max="60" value="8">
+<label>Photo size</label><select id="passSize"><option value="35,45">35 × 45 mm</option><option value="25,35">25 × 35 mm</option></select>
+<button onclick="passportSheet()">Create A4 Sheet</button><div id="passMsg" class="result"></div>
+</article>
+<article class="card">
+<h2>🔄 JPG / PNG Converter</h2><p>इमेज को JPG या PNG फॉर्मेट में डाउनलोड करें।</p>
+<label>फोटो चुनें</label><input id="convFile" type="file" accept="image/*">
+<label>Output format</label><select id="format"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select>
+<button onclick="convertImage()">Convert & Download</button><div id="convMsg" class="result"></div>
+</article>
+<article class="card">
+<h2>📑 PDF Tools</h2><p>यह शुरुआती संस्करण है। Merge, Split और Compress जोड़ने के लिए PDF processing library और अतिरिक्त UI की जरूरत होगी।</p>
+<p class="small">यहाँ PDF फाइल अपलोड/प्रोसेसिंग अभी सक्रिय नहीं है।</p>
+</article>
+</section>
+</main><footer>© <span id="year"></span> Akash Tool · Built for browser-based utilities</footer>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+function loadImg(inputId){return new Promise((resolve,reject)=>{const f=document.getElementById(inputId).files[0];if(!f)return reject('पहले फोटो चुनें।');const u=URL.createObjectURL(f),im=new Image();im.onload=()=>resolve({im,u,f});im.onerror=()=>reject('फोटो पढ़ नहीं पाए।');im.src=u;});}
+function downloadBlob(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
+async function resizeImage(){try{let {im}=await loadImg('resizeFile'),w=+rw.value,h=+rh.value;if(!w||!h)throw'Width/Height सही भरें';if(keep.checked){let r=Math.min(w/im.width,h/im.height);w=Math.round(im.width*r);h=Math.round(im.height*r)}let c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);c.toBlob(b=>downloadBlob(b,'akash-resized.png'));resizeMsg.textContent=`${w} × ${h}px तैयार`; }catch(e){resizeMsg.textContent=e}}
+async function cropImage(){try{let {im}=await loadImg('cropFile'),w=+cw.value,h=+ch.value;if(!w||!h)throw'Crop dimensions सही भरें';let scale=Math.max(w/im.width,h/im.height),sw=w/scale,sh=h/scale,sx=(im.width-sw)/2,sy=(im.height-sh)/2,c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,sx,sy,sw,sh,0,0,w,h);c.toBlob(b=>downloadBlob(b,'akash-cropped.png'));cropMsg.textContent='क्रॉप इमेज तैयार';}catch(e){cropMsg.textContent=e}}
+async function printImage(){try{let {im,u}=await loadImg('pdfImg');let win=window.open('','_blank');if(!win)throw'Popup blocked: browser में popups allow करें';win.document.write(`<html><head><title>Akash Tool Print</title><style>body{margin:0;text-align:center}img{max-width:100%;max-height:96vh}</style></head><body><img src="${u}" onload="setTimeout(()=>window.print(),500)"></body></html>`);pdfMsg.textContent='Print dialog में Destination: Save as PDF चुनें';}catch(e){pdfMsg.textContent=e}}
+async function passportSheet(){try{let {im,u}=await loadImg('passFile'),n=Math.min(60,Math.max(1,+copies.value||8)),dims=passSize.value==='35,45'?[35,45]:[25,35],win=window.open('','_blank');if(!win)throw'Popup blocked';let imgs=Array.from({length:n},()=>`<img src="${u}" style="width:${dims[0]}mm;height:${dims[1]}mm;object-fit:cover">`).join('');win.document.write(`<html><head><title>Akash Tool A4 Sheet</title><style>@page{size:A4;margin:8mm}body{display:grid;grid-template-columns:repeat(4,${dims[0]}mm);gap:3mm;align-content:start}img{border:1px solid #bbb}</style></head><body>${imgs}<script>window.onload=()=>setTimeout(()=>window.print(),500)<\/script></body></html>`);passMsg.textContent='A4 शीट खुल गई—Print में Save as PDF चुनें';}catch(e){passMsg.textContent=e}}
+async function convertImage(){try{let {im}=await loadImg('convFile'),type=format.value,c=document.createElement('canvas');c.width=im.width;c.height=im.height;c.getContext('2d').drawImage(im,0,0);c.toBlob(b=>downloadBlob(b,type==='image/jpeg'?'akash.jpg':'akash.png'),type,.92);convMsg.textContent='Conversion तैयार';}catch(e){convMsg.textContent=e}}
+</script>
+</body></html>
